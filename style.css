@@ -1,0 +1,483 @@
+/* ============================================================
+   Smart Academic Kanban — Stylesheet
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --color-bg: #f0f4f8;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1a202c;
+  --color-text-muted: #718096;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  /* Priority colors */
+  --color-urgent: #e53e3e;
+  --color-urgent-light: #fff5f5;
+  --color-urgent-border: #fc8181;
+
+  --color-important: #dd6b20;
+  --color-important-light: #fffaf0;
+  --color-important-border: #f6ad55;
+
+  --color-low: #38a169;
+  --color-low-light: #f0fff4;
+  --color-low-border: #68d391;
+
+  /* Column accent colors */
+  --color-todo: #4a5568;
+  --color-doing: #3182ce;
+  --color-done: #38a169;
+
+  /* Suggestion bar */
+  --color-suggest-bg: #ebf8ff;
+  --color-suggest-border: #bee3f8;
+  --color-suggest-text: #2b6cb0;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.2s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  color: #fff;
+  padding: 24px 32px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 2rem;
+}
+
+.logo h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #a0aec0;
+  font-size: 0.95rem;
+  margin-left: 52px;
+}
+
+/* ---------- Suggestion Bar ---------- */
+.suggestion-bar {
+  background: var(--color-suggest-bg);
+  border-bottom: 2px solid var(--color-suggest-border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.suggestion-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.suggestion-label {
+  font-weight: 700;
+  color: var(--color-suggest-text);
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.suggestion-text {
+  color: var(--color-suggest-text);
+  font-size: 0.95rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-suggest {
+  background: linear-gradient(135deg, #3182ce, #2b6cb0);
+  color: #fff;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #38a169, #276749);
+  color: #fff;
+  width: 100%;
+  justify-content: center;
+  padding: 12px 20px;
+}
+
+/* ---------- Form Section ---------- */
+.form-section {
+  padding: 24px 32px 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  border: 1px solid var(--color-border);
+}
+
+.form-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--color-text);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+.form-group--btn {
+  min-width: 130px;
+}
+
+/* ---------- Kanban Board ---------- */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
+
+/* ---------- Kanban Column ---------- */
+.kanban-column {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.column-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.column-icon {
+  font-size: 1.2rem;
+}
+
+.column-header--todo  { border-top: 4px solid var(--color-todo); }
+.column-header--doing { border-top: 4px solid var(--color-doing); }
+.column-header--done  { border-top: 4px solid var(--color-done); }
+
+.task-count {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+}
+
+.task-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* ---------- Task Card ---------- */
+.task-card {
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--color-shadow);
+}
+
+/* Priority styles */
+.task-card.priority-urgent {
+  background: var(--color-urgent-light);
+  border-color: var(--color-urgent-border);
+}
+
+.task-card.priority-important {
+  background: var(--color-important-light);
+  border-color: var(--color-important-border);
+}
+
+.task-card.priority-low {
+  background: var(--color-low-light);
+  border-color: var(--color-low-border);
+}
+
+/* Deadline alert: overrides background to red tint */
+.task-card.deadline-alert {
+  background: #fff0f0 !important;
+  border-color: var(--color-urgent) !important;
+  animation: pulse-alert 2s infinite;
+}
+
+@keyframes pulse-alert {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(229, 62, 62, 0); }
+}
+
+.task-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.priority-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.priority-badge.urgent   { background: var(--color-urgent);    color: #fff; }
+.priority-badge.important{ background: var(--color-important); color: #fff; }
+.priority-badge.low      { background: var(--color-low);       color: #fff; }
+
+.task-deadline {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.task-deadline.near {
+  color: var(--color-urgent);
+  font-weight: 600;
+}
+
+/* Move buttons */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-move {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  font-weight: 600;
+}
+
+.btn-move:hover {
+  background: var(--color-text);
+  color: #fff;
+  border-color: var(--color-text);
+}
+
+.btn-delete {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border: 1px solid #fed7d7;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: var(--color-urgent);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.btn-delete:hover {
+  background: var(--color-urgent);
+  color: #fff;
+  border-color: var(--color-urgent);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  padding: 32px 16px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-group--btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header { padding: 16px 20px; }
+  .logo h1    { font-size: 1.3rem; }
+  .subtitle   { margin-left: 0; }
+
+  .suggestion-bar { padding: 12px 20px; }
+
+  .form-section { padding: 16px 20px 0; }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .form-group--btn {
+    grid-column: span 1;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+    padding: 16px 20px;
+  }
+
+  .kanban-column {
+    min-height: 200px;
+  }
+}
